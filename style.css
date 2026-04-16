@@ -39,7 +39,8 @@ body {
 
 #wheel {
     display: block;
-    border-radius: 50%;
+    transform-origin: center center; /* Важно для вращения вокруг центра */
+    will-change: transform;
 }
 
 /* Кнопка с градиентом */
@@ -66,4 +67,74 @@ body {
 
 #spin:active {
     transform: scale(0.95);
+}
+#history-container {
+    margin-top: 30px;
+    color: white;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 15px;
+    border-radius: 10px;
+    max-width: 300px;
+    margin-left: auto;
+    margin-right: auto;
+}
+#win-list {
+    list-style: none;
+    padding: 0;
+    font-size: 0.9rem;
+}
+#win-list li {
+    padding: 5px 0;
+    border-bottom: 1px solid #444;
+}
+#clear-history {
+    background: none;
+    border: 1px dotted #666;
+    color: #666;
+    cursor: pointer;
+    margin-top: 10px;
+}
+.user-controls {
+    margin-bottom: 20px;
+}
+
+#username {
+    padding: 12px 20px;
+    font-size: 1rem;
+    border: 2px solid #333;
+    border-radius: 25px;
+    background-color: #ffffff; /* Белый фон */
+    color: #000000;            /* Черный текст */
+    outline: none;
+    transition: all 0.3s ease;
+    width: 250px;
+    text-align: center;
+}
+
+#username:focus {
+    border-color: #ff4757; /* Цвет в тон кнопки при нажатии */
+    box-shadow: 0 0 10px rgba(255, 71, 87, 0.2);
+}
+
+/* Стилизация списка победителей */
+#history-container {
+    margin-top: 30px;
+    background: #ffffff;      /* Белый фон блока истории */
+    color: #000000;           /* Черный текст заголовка */
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+#win-list li {
+    color: #000000;           /* Черный текст записей */
+    border-bottom: 1px solid #ddd;
+    padding: 8px 0;
+    display: flex;
+    justify-content: space-between;
+}
+
+#win-list li span {
+    color: #666666;           /* Серый цвет для времени */
+    font-size: 0.8rem;
 }
